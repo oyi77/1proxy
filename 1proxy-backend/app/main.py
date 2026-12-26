@@ -178,7 +178,7 @@ Protected endpoints require a Bearer token in the `Authorization` header.
         {"url": "https://1proxy-api.aitradepulse.com", "description": "Production server (Railway)"},
         {"url": "http://localhost:8000", "description": "Local development server"},
     ],
-    tags_metadata=[
+    openapi_tags=[
         {
             "name": "authentication",
             "description": "OAuth2 authentication endpoints for GitHub and Google providers. Handle login, callbacks, and user profile access.",
