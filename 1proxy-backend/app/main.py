@@ -1,7 +1,7 @@
 # FastAPI Application Entry Point
 from app.config import settings
 
-from fastapi import FastAPI, HTTPException, Depends, Request
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -12,8 +12,6 @@ from slowapi.errors import RateLimitExceeded
 from app.database import (
     init_db,
     AsyncSessionLocal,
-    get_db,
-    AsyncSession,
     database_keepalive_worker,
     dispose_database,
 )
@@ -21,7 +19,6 @@ from app.db_storage import db_storage
 from app.routers import auth, sources, proxies, notifications, validation, admin
 from app.routers import public, scrape
 from app.admin.scraping_admin import router as scraping_admin_router
-from app.db_models import User
 from app.background_validator import background_validation_worker
 from app.lifecycle_workers import revalidation_worker, cleanup_worker, priority_tier_worker
 from app.metrics import metrics_app

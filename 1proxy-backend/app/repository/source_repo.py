@@ -1,7 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, and_, delete, case
+from sqlalchemy import select, func, case
 from typing import List, Optional
-from datetime import datetime, timedelta, timezone
 import logging
 
 from app.db_models import ProxySource, Proxy, SourceTrustScore

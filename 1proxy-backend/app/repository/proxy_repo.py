@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 import logging
 import random
 
-from app.db_models import Proxy, ProxyPerformanceHistory
+from app.db_models import Proxy
 
 logger = logging.getLogger(__name__)
 

@@ -6,7 +6,7 @@ core scraper logic. Each provider class implements fetch + parse
 and registers itself via @register_provider decorator.
 """
 
-from typing import Dict, Type, Optional, List
+from typing import Dict, Type, List
 from app.models.source import SourceType
 from app.grabber.base import BaseGrabber
 import logging

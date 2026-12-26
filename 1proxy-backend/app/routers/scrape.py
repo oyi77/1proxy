@@ -1,6 +1,5 @@
 """Admin-only scrape endpoints extracted from main.py."""
 from fastapi import APIRouter, Depends, HTTPException, Request
-from sqlalchemy.ext.asyncio import AsyncSession
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 

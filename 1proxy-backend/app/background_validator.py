@@ -2,7 +2,7 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 from app.database import AsyncSessionLocal
 from app.db_storage import db_storage
-from app.grabber import GitHubGrabber, WebGrabber
+from app.grabber import GitHubGrabber, WebGrabber  # noqa: F401  (patch targets in tests)
 from app.grabber.registry import ProviderRegistry
 from app.models import SourceType
 from app.utils import proxy_to_dict

@@ -10,11 +10,14 @@ and updating latency metrics in real-time for the rotator.
 
 import asyncio
 import time
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import aiohttp
 import logging
 from datetime import datetime, timedelta, timezone
 from sqlalchemy import select
 from app.database import AsyncSessionLocal
-from app.db_storage import db_storage
 from app.db_models import Proxy
 from app.worker_heartbeat import worker_heartbeats
 

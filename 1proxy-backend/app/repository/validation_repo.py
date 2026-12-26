@@ -1,6 +1,9 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete, or_
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
+
+if TYPE_CHECKING:
+    from app.validation_config import ValidationConfig as ProxyValidationConfig
 from datetime import datetime, timedelta, timezone
 import logging
 
@@ -58,7 +61,7 @@ class ValidationRepository:
             return {"validated": len(proxies_to_validate), "failed": 0, "total": len(proxies_to_validate)}
 
         # Use optimized validator with custom config if provided
-        from app.validator import optimized_validator, ProxyValidationConfig
+        from app.validator import optimized_validator
 
         validator = optimized_validator
         if config:
