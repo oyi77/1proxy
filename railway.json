@@ -1,7 +1,7 @@
 {
   "build": {
-    "dockerfilePath": "1proxy-backend/Dockerfile.railway",
-    "context": "."
+    "dockerfilePath": "Dockerfile.railway",
+    "context": "1proxy-backend"
   },
   "deploy": {
     "sleepApplication": true,
