@@ -3,8 +3,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
-from app.db_models import User
-from app.dependencies import require_admin
 from app.db_storage import db_storage
 from typing import Optional
 from pydantic import BaseModel

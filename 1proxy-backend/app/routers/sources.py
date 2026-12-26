@@ -1,11 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException, status, Request, Query
+from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
 from typing import List, Optional
 from pydantic import BaseModel, HttpUrl
 
 from app.database import get_db
-from app.dependencies import require_user, require_admin
+from app.dependencies import require_user
 from app.db_models import User, ProxySource
 from app.models import SourceType
 router = APIRouter(prefix="/api/v1", tags=["sources"])

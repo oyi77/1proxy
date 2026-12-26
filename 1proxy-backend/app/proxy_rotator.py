@@ -19,10 +19,9 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func
-from sqlalchemy.orm import selectinload
+from sqlalchemy import select
 
-from app.db_models import Proxy, ProxyPerformanceHistory
+from app.db_models import Proxy
 import logging
 
 logger = logging.getLogger(__name__)

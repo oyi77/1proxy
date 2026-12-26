@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 class TestCIConfiguration:
     """CI — GitHub Actions workflow verification."""
 
-    WORKFLOW_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "..", ".github", "workflows", "tests.yml")
+    WORKFLOW_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "..", ".github", "workflows", "ci.yml")
 
     def test_workflow_file_exists(self):
         """CI workflow YAML must exist."""
@@ -32,8 +32,8 @@ class TestCIConfiguration:
         combined = "\n".join(run_lines)
         assert "pytest" in combined
 
-    def test_workflow_uses_python_311(self):
-        """CI workflow should use Python 3.11."""
+    def test_workflow_uses_python_312(self):
+        """CI workflow should use Python 3.12."""
         with open(self.WORKFLOW_PATH) as f:
             data = yaml.safe_load(f)
         steps = data["jobs"]["backend-test"]["steps"]
@@ -41,7 +41,7 @@ class TestCIConfiguration:
             s["with"]["python-version"]
             for s in steps if s.get("with", {}).get("python-version")
         ]
-        assert any("3.11" in v for v in py_versions)
+        assert any("3.12" in v for v in py_versions)
 
 
 class TestPreCommitConfig:

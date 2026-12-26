@@ -2,7 +2,9 @@ name: Ping
 
 on:
   schedule:
-    - cron: '*/3 * * * *'
+    # Hourly keep-alive. Was */3 * * * * (~480 runs/day), which flooded
+    # Actions history and buried real CI results.
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -11,5 +13,5 @@ jobs:
     steps:
       - name: Ping backend
         run: |
-          curl -s -o /dev/null -w "%{http_code}" https://1proxy-api.aitradepulse.com/health || true
-          curl -s -o /dev/null -w "%{http_code}" https://1proxy-api.aitradepulse.com/api/v1/proxies?limit=1 || true
+          curl -fsS --max-time 15 https://1proxy-api.aitradepulse.com/health
+          curl -fsS --max-time 15 "https://1proxy-api.aitradepulse.com/api/v1/proxies?limit=1" > /dev/null

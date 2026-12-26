@@ -6,7 +6,6 @@ from sqlalchemy import select
 from app.database import get_db
 from app.db_models import CandidateSource, ProxySource
 from app.models.candidate import CandidateResponse
-from app.dependencies import require_admin
 from app.hunter.service import HunterService
 from typing import List
 import logging
