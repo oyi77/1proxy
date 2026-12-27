@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextOutput = process.env.NEXT_OUTPUT;
 const isStandalone = nextOutput === "standalone";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (isStandalone ? "" : "");
+const basePath = "";
 
 const nextConfig: NextConfig = {
   // Static export serves at site root (Pages: root, Docker: standalone).
