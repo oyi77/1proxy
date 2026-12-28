@@ -315,6 +315,33 @@ export function RotationTab({
                 </svg>
                 Download Rotator Script (Node.js)
               </a>
+              <a
+                href={getFullUrl("/deno-rotator.ts")}
+                download="deno-rotator.ts"
+                className="retro-button px-6 py-3 font-bold rounded-lg flex items-center gap-2"
+                style={{
+                  backgroundColor: "var(--retro-blue)",
+                  color: "#FFFFFF",
+                  fontFamily: "'Press Start 2P', 'Courier New', monospace",
+                  border: "3px solid #000000",
+                  fontSize: "0.625rem"
+                }}
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+                Download Rotator Script (Deno)
+              </a>
             </div>
             <div
               className="rounded-lg p-4"
@@ -328,6 +355,12 @@ export function RotationTab({
                 style={{ color: theme === "dark" ? "var(--dark-text)" : "#6B7280" }}
               >
                 node rotator.js --port 8080 --country US
+              </p>
+              <p
+                className="text-sm font-mono font-bold mt-2"
+                style={{ color: theme === "dark" ? "var(--dark-text)" : "#6B7280" }}
+              >
+                deno run --allow-net --allow-env deno-rotator.ts --port 8080 --country US
               </p>
             </div>
           </div>
