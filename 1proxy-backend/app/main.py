@@ -256,6 +256,10 @@ app.add_middleware(
         "https://*.github.io",  # GitHub Pages support
         "https://*.railway.app",  # Railway support
         "https://oyi77.is-a.dev",  # Main domain
+        "https://1proxy-8kj.pages.dev",
+        "https://*.1proxy-8kj.pages.dev",
+        "https://*.vercel.app",
+        "https://*.1proxy.pages.dev",
     ],
     allow_credentials=True,
     allow_methods=["*"],
