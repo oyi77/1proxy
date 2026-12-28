@@ -12,7 +12,7 @@ let outDir = path.join(projectRoot, 'out');
 const nextDir = path.join(projectRoot, '.next');
 const publicDir = path.join(projectRoot, 'public');
 
-const BASE_PATH = '/1proxy';
+const BASE_PATH = '';
 
 console.log(`🔧 Starting robust export processing for: ${BASE_PATH}`);
 
